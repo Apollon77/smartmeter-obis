@@ -4,7 +4,7 @@
 [![Downloads](https://img.shields.io/npm/dm/smartmeter-obis.svg)](https://www.npmjs.com/package/smartmeter-obis)
 ![Test and Release](https://github.com/Apollon77/smartmeter-obis/workflows/Test%20and%20Release/badge.svg)
 
-***This library supports Node.js 16.x+.***
+***This library supports Node.js 18.x+.***
 
 This library supports the reading and parsing of smartmeter protocols that follow the OBIS number logic to make their data available.
 
@@ -142,6 +142,12 @@ Please send me an info on devices where you have used the library successfully a
 * Add testing for TCPTransport
 
 ## Changelog
+### __WORK IN PROGRESS__
+* IMPORTANT: This version requires at least Node.js 18+
+* Replace the deprecated request library by the fetch API of Node.js
+* HttpRequestTransport: do not damage binary data (SML) anymore
+* HttpRequestTransport: stop() also cancels a running request
+
 ### 4.0.0 (2023-11-25)
 * IMPORTANT: This version requires at least Node.js 16+
 * Upgrade dependencies and optimize some pot. crash cases
