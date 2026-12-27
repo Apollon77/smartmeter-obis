@@ -4,6 +4,7 @@ var expect = chai.expect;
 var http = require('http');
 var childProcess = require('child_process');
 var path = require('path');
+var nock = require('nock');
 var mock = require('mock-require');
 mock('serialport', 'virtual-serialport');
 
@@ -41,6 +42,16 @@ describe('test HttpRequestTransport requests', function() {
         for (var i = 0; i < 1000 && !condition(); i++) await sleep(10);
         expect(condition(), condition + ', log: ' + logs.join(' | ')).to.be.ok;
     }
+
+    // nock is loaded by other tests and wraps fetch. The wrapped fetch loses the abort signal when the
+    // garbage collector runs, so the timeout of the body sometimes would not work.
+    before(function() {
+        nock.restore();
+    });
+
+    after(function() {
+        nock.activate();
+    });
 
     beforeEach(function(done) {
         requests = [];
