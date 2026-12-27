@@ -142,6 +142,11 @@ Please send me an info on devices where you have used the library successfully a
 * Add testing for TCPTransport
 
 ## Changelog
+### __WORK IN PROGRESS__
+* (Schimi1983) SerialResponseTransport: the port stays open between two readings with a requestInterval up to 60 seconds, prevents growing memory usage
+* (Schimi1983) Report the error when the serial port can not be opened or the device is disconnected and try again after at least 10 seconds
+* (Schimi1983) stop() closes the serial port also while it is opening or restarting, no timeout is reported afterwards
+
 ### 4.0.0 (2023-11-25)
 * IMPORTANT: This version requires at least Node.js 16+
 * Upgrade dependencies and optimize some pot. crash cases
