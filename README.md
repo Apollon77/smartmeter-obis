@@ -142,6 +142,15 @@ Please send me an info on devices where you have used the library successfully a
 * Add testing for TCPTransport
 
 ## Changelog
+### __WORK IN PROGRESS__
+* (Schimi1983) TCPTransport: report a closed or failed connection and connect again after at least 10 seconds
+* (Schimi1983) TCPTransport, StdInTransport: read D0 messages continuously with requestInterval 0, use the right buffer size option
+* (Schimi1983) TCPTransport, StdInTransport: do not process further messages after stop()
+* (Schimi1983) StdInTransport: continue reading after an error
+* (Schimi1983) LocalFileTransport: continue after errors with D0Protocol, at least 5 seconds after an error, no endless loop if the data do not match the protocol
+* (Schimi1983) JsonEfrProtocol: do not crash with the content "null"
+* (Schimi1983) Accept requestInterval also as string, an invalid value means the default of 300 seconds
+
 ### 4.0.0 (2023-11-25)
 * IMPORTANT: This version requires at least Node.js 16+
 * Upgrade dependencies and optimize some pot. crash cases

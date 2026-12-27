@@ -26,7 +26,8 @@ function init(options, writeDataCallback) {
     if (options.debug === undefined) {
         options.debug = 0;
     }
-    if (options.requestInterval === undefined) {
+    options.requestInterval = Number(options.requestInterval); // could be a string when it comes from a configuration
+    if (isNaN(options.requestInterval)) {
         options.requestInterval = 300;
     }
 
